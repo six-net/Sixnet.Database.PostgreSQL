@@ -180,7 +180,7 @@ namespace Sixnet.Database.PostgreSQL
             {
                 var conn = command.Connection.DbConnection as NpgsqlConnection;
                 var dataTable = command.DataTable;
-                SixnetDirectThrower.ThrowArgNullIf(dataTable == null, nameof(SixnetBulkInsertDatabaseCommand.DataTable));
+                SixnetThrower.ThrowArgNullIf(dataTable == null, nameof(SixnetBulkInsertDatabaseCommand.DataTable));
                 var postgreSqlBulkInsertOptions = command.BulkInsertionOptions as SixnetPostgreSqlBulkInsertionOptions;
                 postgreSqlBulkInsertOptions ??= new SixnetPostgreSqlBulkInsertionOptions();
                 var columnNames = new List<string>(dataTable.Columns.Count);
@@ -234,7 +234,7 @@ namespace Sixnet.Database.PostgreSQL
             {
                 var conn = command.Connection.DbConnection as NpgsqlConnection;
                 var dataTable = command.DataTable;
-                SixnetDirectThrower.ThrowArgNullIf(dataTable == null, nameof(SixnetBulkInsertDatabaseCommand.DataTable));
+                SixnetThrower.ThrowArgNullIf(dataTable == null, nameof(SixnetBulkInsertDatabaseCommand.DataTable));
                 var postgreSqlBulkInsertOptions = command.BulkInsertionOptions as SixnetPostgreSqlBulkInsertionOptions;
                 postgreSqlBulkInsertOptions ??= new SixnetPostgreSqlBulkInsertionOptions();
                 var columnNames = new List<string>(dataTable.Columns.Count);

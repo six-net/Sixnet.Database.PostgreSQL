@@ -240,7 +240,7 @@ namespace Sixnet.Database.PostgreSQL
             {
                 return $"LPAD({formatedFieldName}, {tupeParameter.Item1} , '{tupeParameter.Item2}')";
             }
-            SixnetDirectThrower.ThrowAppException(true, $"Error field formatter: {formatedFieldName}");
+            SixnetThrower.ThrowSixnetExceptionIf(true, $"Error field formatter: {formatedFieldName}");
             return string.Empty;
         }
 
@@ -250,7 +250,7 @@ namespace Sixnet.Database.PostgreSQL
             {
                 return $"RPAD({formatedFieldName}, {tupeParameter.Item1} , '{tupeParameter.Item2}')";
             }
-            SixnetDirectThrower.ThrowAppException(true, $"Error field formatter: {formatedFieldName}");
+            SixnetThrower.ThrowSixnetExceptionIf(true, $"Error field formatter: {formatedFieldName}");
             return string.Empty;
         }
 
@@ -283,7 +283,7 @@ namespace Sixnet.Database.PostgreSQL
             {
                 return $"REPLACE({formatedFieldName},'{tupeTwoParameter.Item1}', '{tupeTwoParameter.Item2}')";
             }
-            SixnetDirectThrower.ThrowAppException(true, $"Error field formatter: {formatedFieldName}");
+            SixnetThrower.ThrowSixnetExceptionIf(true, $"Error field formatter: {formatedFieldName}");
             return string.Empty;
         }
 

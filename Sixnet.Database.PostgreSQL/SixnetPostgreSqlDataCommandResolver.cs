@@ -218,14 +218,14 @@ namespace Sixnet.Database.PostgreSQL
                 }
             }
 
-            SixnetDirectThrower.ThrowNotSupportIf(autoIncrementField != null && splitField != null, $"Not support auto increment field for split table:{entityType.Name}");
+            SixnetThrower.ThrowNotSupportIf(autoIncrementField != null && splitField != null, $"Not support auto increment field for split table:{entityType.Name}");
 
             if (splitField != null)
             {
                 dataCommandExecutionContext.SetSplitValues(new List<dynamic>(1) { splitValue });
             }
             var tableNames = dataCommandExecutionContext.GetTableNames();
-            SixnetDirectThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
+            SixnetThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
 
             // incr field
             var incrementFieldScript = string.Empty;
@@ -287,7 +287,7 @@ namespace Sixnet.Database.PostgreSQL
                 var newValue = newValueItem.Value;
                 var propertyName = newValueItem.Key;
                 var updateField = SixnetDataManager.GetField(dataCommandExecutionContext.Server.DatabaseType, command.GetEntityType(), SixnetDataField.Create(propertyName)) as SixnetDataField;
-                SixnetDirectThrower.ThrowSixnetExceptionIf(updateField == null, $"Not found field:{propertyName}");
+                SixnetThrower.ThrowSixnetExceptionIf(updateField == null, $"Not found field:{propertyName}");
                 var fieldFormattedName = FormatAndWrapObjectName(SixnetDatabaseObjectName.Create(updateField.GetFieldName(DatabaseType), SixnetDatabaseObjectType.Column));
                 var newValueExpression = FormatUpdateValueField(context, command, newValue);
                 updateSetArray.Add($"{fieldFormattedName}={newValueExpression}");
@@ -295,7 +295,7 @@ namespace Sixnet.Database.PostgreSQL
             var entityType = dataCommandExecutionContext.Command.GetEntityType();
 
             var tableNames = dataCommandExecutionContext.GetTableNames(command);
-            SixnetDirectThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
+            SixnetThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
 
             string scriptTemplate;
             if (preScripts.IsNullOrEmpty() && string.IsNullOrWhiteSpace(join))
@@ -360,7 +360,7 @@ namespace Sixnet.Database.PostgreSQL
             var entityType = dataCommandExecutionContext.Command.GetEntityType();
 
             var tableNames = dataCommandExecutionContext.GetTableNames(command);
-            SixnetDirectThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
+            SixnetThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
             var tablePetName = command.Queryable == null ? context.GetNewTablePetName() : context.GetDefaultTablePetName(command.Queryable);
 
             string scriptTemplate;
@@ -925,7 +925,7 @@ WHERE p.prokind = 'p'
         /// <returns></returns>
         protected override string GetSqlDataType(SixnetDataField field, SixnetMigrationInfo options)
         {
-            SixnetDirectThrower.ThrowArgNullIf(field == null, nameof(field));
+            SixnetThrower.ThrowArgNullIf(field == null, nameof(field));
             var dbTypeName = "";
             if (!string.IsNullOrWhiteSpace(field.DbType))
             {
@@ -1018,7 +1018,7 @@ WHERE p.prokind = 'p'
         /// <returns></returns>
         protected override string GetFieldIdentity(SixnetDataField field, SixnetMigrationInfo options)
         {
-            SixnetDirectThrower.ThrowArgNullIf(field == null, nameof(field));
+            SixnetThrower.ThrowArgNullIf(field == null, nameof(field));
             if (!field.InRole(SixnetFieldRole.Increment))
             {
                 return string.Empty;
